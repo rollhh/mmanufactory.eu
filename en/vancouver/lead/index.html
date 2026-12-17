@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://www.mmanufactory.eu/en/vancouver/lead/">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Tell us about your Metro Vancouver project and we’ll be in touch soon.">
+  <title>Request a furniture consultation in Metro Vancouver | Mmanufactory.eu</title>
+  <link rel="icon" href="/brand/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  
+  
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/lead.css">
+
+  <script src="/consent.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body class="lead-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-start">
+        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu" data-open-label="Open menu" data-close-label="Close menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <nav class="menu-panel" id="site-menu" aria-label="Main navigation" hidden>
+          <a href="/en/vancouver/kitchen/">Kitchen Price Calculator</a><a href="/en/vancouver/wardrobe/">Wardrobe Price Calculator</a>
+          <a href="/en/vancouver/#process">Order process</a>
+          <a href="/en/vancouver/#kontakti">Contact</a>
+        </nav>
+        <a class="brand" href="/en/vancouver/" aria-label="MManufactory homepage">
+          <img src="/brand/logo.png" width="74" height="74" alt="MManufactory">
+        </a>
+      </div>
+      <nav class="social-links" aria-label="Social media"><a href="https://www.instagram.com/mmanufactory.eu/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="/brand/instagram.png" width="34" height="34" alt=""></a><a href="https://wa.me/37129914716" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img src="/brand/whatsapp.svg" width="34" height="34" alt=""></a><a href="https://t.me/rollhh" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><img src="/brand/telegram.svg" width="34" height="34" alt=""></a><a href="https://www.tiktok.com/@mmanufactory.eu" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><img src="/brand/tiktok.svg" width="34" height="34" alt=""></a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap lead-wrap">
+      <a class="back" href="/en/vancouver/">Back to home</a>
+      <div class="lead-layout">
+        <div class="lead-intro">
+          <img src="/media/project-001/photo-01.webp" width="960" height="1280" alt="" fetchpriority="high" decoding="async">
+          <h1 id="lead-title">Request a furniture consultation<span>.</span></h1>
+          <p>Tell us about your Metro Vancouver project and we’ll be in touch soon.</p>
+        </div>
+        <form id="leadForm" class="lead-form" data-form-language="en" aria-labelledby="lead-title">
+          <div class="lead-field">
+            <label for="lead-request">About your project</label>
+            <textarea id="lead-request" name="request" rows="3" placeholder="What kind of furniture do you need?" required></textarea>
+          </div>
+          <div class="lead-attachments">
+            <input type="file" id="fileInput" accept="image/*" multiple>
+            <label for="fileInput" class="lead-upload">
+              <svg viewbox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle>
+                <path d="m3 17 5-4 4 3 4-5 5 5"></path></svg>
+              <span>Add photos</span>
+              <span class="lead-optional">Optional</span>
+            </label>
+            <div id="preview"></div>
+            <p id="fileCount" role="status"></p>
+          </div>
+          <div class="lead-field">
+            <label for="lead-contact">Contact details</label>
+            <textarea id="lead-contact" name="contact" rows="2" placeholder="Name, phone number and city" required></textarea>
+          </div>
+          <button type="submit" id="submitBtn" class="button button-enquiry lead-submit">Send enquiry</button>
+        </form>
+      </div>
+    </div>
+    <script>
+let selectedFiles = [];
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1600;
+        let w = img.width, h = img.height;
+        if (w > max || h > max) {
+          if (w > h) { h = Math.round(h * max / w); w = max; }
+          else { w = Math.round(w * max / h); h = max; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPreview() {
+  const box = document.getElementById('preview');
+  const info = document.getElementById('fileCount');
+  box.innerHTML = '';
+
+  selectedFiles.forEach((file, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'relative';
+
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.className = 'w-full h-24 object-cover rounded border';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerText = '×';
+    btn.className = 'absolute top-1 right-1 bg-black text-white rounded-full w-6 h-6 leading-none text-lg';
+    btn.onclick = () => {
+      selectedFiles.splice(i, 1);
+      renderPreview();
+    };
+
+    wrap.appendChild(img);
+    wrap.appendChild(btn);
+    box.appendChild(wrap);
+  });
+
+  info.innerText = selectedFiles.length
+    ? 'Photos attached: ' + selectedFiles.length + ' / 10'
+    : '';
+}
+
+document.getElementById('fileInput').addEventListener('change', function(){
+  for (const f of Array.from(this.files)) {
+    if (selectedFiles.length >= 10) {
+      alert("Maximum 10 photos");
+      break;
+    }
+    selectedFiles.push(f);
+  }
+  this.value = '';
+  renderPreview();
+});
+
+document.getElementById('leadForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const btn = document.getElementById('submitBtn');
+  btn.innerText = "Sending...";
+  btn.disabled = true;
+
+  const request = "[Metro Vancouver] " + this.request.value;
+  const contact = this.contact.value;
+
+  try {
+    const photos = [];
+    for (const f of selectedFiles) {
+      photos.push(await compressImage(f));
+    }
+
+    const response = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ request, contact, photos, language: 'en' })
+    });
+
+    const data = await response.json();
+
+    if (!data.ok) {
+      throw new Error("send failed");
+    }
+
+    if (window.ManufactoryConsent && window.ManufactoryConsent.hasConsent()) {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', { market: 'vancouver' });
+      }
+    }
+
+    alert("Thank you! ✅ We'll contact you shortly.");
+    this.reset();
+    selectedFiles = [];
+    renderPreview();
+    setTimeout(() => {
+      window.location.href = "/en/vancouver/";
+    }, 2000);
+
+  } catch (err) {
+    console.error(err);
+    alert("Something went wrong ❌");
+  }
+
+  btn.innerText = "Send enquiry";
+  btn.disabled = false;
+});
+</script>
+    </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/en/vancouver/" aria-label="MManufactory homepage">
+        <img src="/brand/logo.png" width="57" height="57" alt="MManufactory">
+      </a>
+      <span>© 2026 · All rights reserved.</span>
+      <div class="footer-links">
+        <a class="privacy-link" href="#sikdatnu">Privacy</a>
+        <button type="button" onclick="openCookieSettings()">Cookie settings</button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="sikdatnu" class="privacy-dialog" aria-labelledby="privacy-title">
+    <form method="dialog"><button type="submit" aria-label="Close">×</button></form>
+    <h2 id="privacy-title">Cookies and privacy policy</h2>
+    <p>The website <strong>mmanufactory.eu</strong> is operated by <strong>Manufactory</strong>. For data protection questions, email <a href="mailto:mmanufactory.eu@gmail.com">mmanufactory.eu@gmail.com</a>.</p>
+        <p><strong>Essential storage:</strong> We store your cookie choice in your browser's local storage so you do not have to select it again. Core features, including submitting an enquiry, work without analytics or advertising consent.</p>
+        <p><strong>Analytics and advertising:</strong> Only with your consent do we enable Google Analytics, Google Ads and Meta Pixel to understand traffic and ad performance. These services may use cookies and process browsing data under their respective policies. They are not loaded before consent.</p>
+        <p><strong>Your choice:</strong> You can accept or decline optional cookies and change your choice at any time using the <em>Cookie settings</em> link at the bottom of this website. Withdrawing consent stops future analytics and ad tracking here.</p>
+        <p><strong>Technical data:</strong> Our hosting provider may process technical request data, such as IP addresses and access times, for the operation and security of this website.</p>
+        <h3>Personal data processing</h3>
+        <p>When you submit an enquiry, we process the furniture request, contact details and any images you choose to attach so that we can contact you and prepare a quote. Enquiries are delivered to us via Telegram. We’ll ask before sharing your contact details with a local supplier or installer.</p>
+        <p>Enquiry information is retained for as long as necessary to communicate, prepare an offer and meet any contractual and legal obligations.</p>
+        <p>To request access, correction or deletion of your personal data, or information about its processing, email <a href="mailto:mmanufactory.eu@gmail.com">mmanufactory.eu@gmail.com</a>.</p>
+  </dialog>
+  <aside id="cookieConsent" aria-label="Cookie preferences">
+    <div class="wrap cookie-inner">
+      <p>We only use Google and Meta analytics and advertising cookies with your consent. You can change your choice at any time. <a class="privacy-link" href="#sikdatnu">Privacy</a></p>
+      <div class="cookie-buttons">
+        <button type="button" class="button" onclick="declineCookies()">Decline</button>
+        <button type="button" class="button button-light" onclick="acceptCookies()">Accept</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
